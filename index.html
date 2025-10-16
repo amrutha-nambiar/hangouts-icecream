@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangouts Ice Cream Shop</title>
+  
+  <!-- Dialogflow Messenger -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  
+  <!-- Custom CSS for UI -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #fff9c4, #fff59d); /* yellow pastel gradient */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: #fffde7; /* soft yellow card */
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin-top: 30px;
+      max-width: 700px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #fbc02d; /* golden yellow heading */
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Flavor gallery */
+    .flavors {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .flavor-card {
+      background: #fffde7; /* match card background */
+      border-radius: 20px;
+      padding: 15px;
+      width: 220px;
+      height: 280px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flavor-card:hover {
+      transform: scale(1.08);
+    }
+
+    .flavor-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .flavor-card p {
+      margin: 0;
+      font-weight: bold;
+      color: #fbc02d; /* yellow text for flavor name */
+      font-size: 1.2em;
+    }
+
+    /* Dialogflow chat */
+    df-messenger {
+      --df-messenger-bot-message: #fff9c4; /* light yellow */
+      --df-messenger-button-titlebar-color: #fbc02d; /* golden yellow */
+      --df-messenger-chat-background-color: #fffde7;
+      --df-messenger-font-color: #333;
+      --df-messenger-send-icon: #fbc02d;
+      border-radius: 15px;
+    }
+
+    /* Responsive design for mobile */
+    @media (max-width: 600px) {
+      .flavor-card {
+        width: 90%;       
+        height: auto;
+      }
+
+      .flavor-card img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍦 Hangouts Ice Cream Shop 🍨</h1>
+    <p>Type <b>menu</b> to see available flavors or click an image to order!</p>
+
+    <!-- Flavor Gallery with Real Images -->
+    <div class="flavors">
+      <div class="flavor-card" onclick="sendFlavor('Vanilla')">
+        <img src="https://images.unsplash.com/photo-1711018624687-0fddb350cdad?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Vanilla">
+        <p>Vanilla</p>
+      </div>
+      <div class="flavor-card" onclick="sendFlavor('Chocolate')">
+        <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Chocolate">
+        <p>Chocolate</p>
+      </div>
+      <div class="flavor-card" onclick="sendFlavor('Strawberry')">
+        <img src="https://plus.unsplash.com/premium_photo-1661427159078-9d85039e99b8?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0" alt="Strawberry">
+        <p>Strawberry</p>
+      </div>
+<div class="flavor-card" onclick="sendFlavor('Butterscotch')">
+        <img src="https://saltandbaker.com/wp-content/uploads/2022/05/homemade-butterscotch-ice-cream-square.jpg" alt="Butterscotch">
+        <p>Butterscotch</p>
+      </div>
+    </div>
+
+    <!-- Dialogflow Messenger -->
+  <df-messenger
+  intent="WELCOME"
+  chat-title="Hangouts"
+  agent-id="503b9500-ae38-4799-b32e-69c21f235024"
+  language-code="en"
+></df-messenger>
+  </div>
+
+  <!-- JavaScript to send flavor to chat -->
+  <script>
+    function sendFlavor(flavor) {
+      const messenger = document.querySelector('df-messenger');
+      messenger.renderCustomText(flavor);
+    }
+  </script>
+</body>
+</html>
